@@ -67,7 +67,7 @@ const PlaceOrder = () => {
           message += `\nDétails du client :\nNom: ${formData.firstName} ${formData.lastName}\nEmail: ${formData.email}\nTéléphone: ${formData.phone}\n\n`;
           message += `Montant total : ${currency}${getCartAmount() + delivery_fee}`;
 
-          const whatsappNumber = "692624151 "; // Default testing number, replace with actual
+          const whatsappNumber = "674508339"; // Default testing number, replace with actual
           const encodedMessage = encodeURIComponent(message);
           window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
 
