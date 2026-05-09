@@ -1,12 +1,12 @@
 import React from 'react';
 
-const Title = ({ text1, text2 }) => { // Destructure the props here
+const Title = ({ text1, text2 }) => {
   return (
-    <div className="inline-flex gap-2 items-center mb-3">
-      <p className="text-gray-500">
-        {text1} <span className="text-gray-700 font-medium">{text2}</span>
+    <div className="inline-flex flex-col items-center mb-6">
+      <p className="font-playfair text-brand-text text-3xl sm:text-4xl tracking-wide mb-3">
+        <span className="font-light">{text1}</span> <span className="font-medium">{text2}</span>
       </p>
-      <p className="w-8 sm:w-12 h-[1px] sm:h-[2px] bg-gray-700"></p>
+      <p className="w-16 h-[2px] bg-brand-beige"></p>
     </div>
   );
 };

@@ -23,7 +23,7 @@ const Collection = () => {
   }
 
   const toggleSubCategory = (e) => {
-    if(subCategory.includes(e.target.value)){
+    if(subcategory.includes(e.target.value)){
       setSubCategory(prev => prev.filter(item => item !== e.target.value));
     }
     else{
@@ -31,7 +31,7 @@ const Collection = () => {
     }
   }
 
-  const applyFilter = () => {
+  const applyFilterAndSort = () => {
     let productsCopy = products.slice();
     if(showSearch && search){
       productsCopy = productsCopy.filter(item => item.name.toLowerCase().includes(search.toLowerCase()));
@@ -42,81 +42,80 @@ const Collection = () => {
     if(subcategory.length > 0){
       productsCopy = productsCopy.filter(item => subcategory.includes(item.subcategory))
     }
-    setFilterProducts(productsCopy)
-  }
 
-  const sortProduct = () => {
-    let fpCopy = filterProducts.slice();
     switch (sortType){
       case 'low-high':
-        setFilterProducts(fpCopy.sort((a,b)=>(a.price-b.price)));
+        setFilterProducts(productsCopy.sort((a,b)=>(a.price-b.price)));
         break;
       case 'high-low':
-        setFilterProducts(fpCopy.sort((a,b)=>(b.price-a.price)));
+        setFilterProducts(productsCopy.sort((a,b)=>(b.price-a.price)));
         break;
       default:
-        applyFilter();
+        setFilterProducts(productsCopy);
         break;
     }
   }
+
   useEffect(()=>{
-    applyFilter();
-  }, [category, subcategory, search, showSearch, products])
-  useEffect(()=>{
-    sortProduct();
-  }, sortType)
+    applyFilterAndSort();
+  }, [category, subcategory, search, showSearch, products, sortType])
+
   return (
-    <div className='flex flex-col sm:flex-row gap-1 sm:gap-10 pt-10 border-t'>
+    <div className='flex flex-col sm:flex-row gap-1 sm:gap-10 py-12'>
       {/*Filter options */}
       <div className='min-w-60'> 
-      <p onClick={()=>setShowFilter(!showFilter)} className='my-2 text-xl flex items-center cursor-pointer gap-2'>FILTERS</p> 
-      <img className={`h-3 sm:hidden ${showFilter ? 'rotate-90' : ''}`} src={assets.dropdown_icon} alt="" />
-      {/* Category Filter */} 
-      <div className={`border border-gray-300 p1-5 py-3 mt-6 ${showFilter ? '' : 'hidden'} sm:block`}> 
-        <p className='mb-3 text-sm font-medium'>CATEGORIES</p>
-        <div className='flex flex-col gap-2 tex-sm font-ligh text-gray-700'>
-          <p className='flex gap-2'>
-            <input className='w-3' type="checkbox" onChange={toggleCategory} value={'Men'}/>Men
-          </p>
-          <p className='flex gap-2'>
-            <input className='w-3' type="checkbox" onChange={toggleCategory} value={'Women'}/>Women
-          </p>
-          <p className='flex gap-2'>
-            <input className='w-3' type="checkbox" onChange={toggleCategory} value={'Kids'}/>Kids
-          </p>
+        <p onClick={()=>setShowFilter(!showFilter)} className='my-2 text-2xl font-playfair tracking-wide flex items-center cursor-pointer gap-2 text-brand-text'>
+          FILTERS
+          <img className={`h-3 sm:hidden transition-transform ${showFilter ? 'rotate-90' : ''}`} src={assets.dropdown_icon} alt="" />
+        </p> 
+        {/* Category Filter */} 
+        <div className={`mt-6 ${showFilter ? '' : 'hidden'} sm:block`}> 
+          <p className='mb-4 text-sm font-semibold tracking-wider text-brand-text uppercase'>Categories</p>
+          <div className='flex flex-col gap-3 text-sm font-light text-brand-text/80'>
+            <label className='flex gap-3 items-center cursor-pointer hover:text-brand-accent transition-colors'>
+              <input className='w-4 h-4 accent-brand-accent' type="checkbox" onChange={toggleCategory} value={'Men'}/>Men
+            </label>
+            <label className='flex gap-3 items-center cursor-pointer hover:text-brand-accent transition-colors'>
+              <input className='w-4 h-4 accent-brand-accent' type="checkbox" onChange={toggleCategory} value={'Women'}/>Women
+            </label>
+            <label className='flex gap-3 items-center cursor-pointer hover:text-brand-accent transition-colors'>
+              <input className='w-4 h-4 accent-brand-accent' type="checkbox" onChange={toggleCategory} value={'Kids'}/>Kids
+            </label>
+          </div>
+        </div>
+        {/* Subcategory filters */}
+        <div className={`mt-10 ${showFilter ? '' : 'hidden'} sm:block`}> 
+          <p className='mb-4 text-sm font-semibold tracking-wider text-brand-text uppercase'>Type</p>
+          <div className='flex flex-col gap-3 text-sm font-light text-brand-text/80'>
+            <label className='flex gap-3 items-center cursor-pointer hover:text-brand-accent transition-colors'>
+              <input className='w-4 h-4 accent-brand-accent' type="checkbox" onChange={toggleSubCategory} value={'Topwear'}/>Topwear
+            </label>
+            <label className='flex gap-3 items-center cursor-pointer hover:text-brand-accent transition-colors'>
+              <input className='w-4 h-4 accent-brand-accent' type="checkbox" onChange={toggleSubCategory} value={'Bottomwear'}/>Bottomwear
+            </label>
+            <label className='flex gap-3 items-center cursor-pointer hover:text-brand-accent transition-colors'>
+              <input className='w-4 h-4 accent-brand-accent' type="checkbox" onChange={toggleSubCategory} value={'Winterwear'}/>Winterwear
+            </label>
+          </div>
         </div>
       </div>
-      {/* Subcategory filters */}
-      <div className={`border border-gray-300 p1-5 py-3 mt-6 ${showFilter ? '' : 'hidden'} sm:block`}> 
-        <p className='mb-3 text-sm font-medium'>TYPE</p>
-        <div className='flex flex-col gap-2 tex-sm font-ligh text-gray-700'>
-          <p className='flex gap-2'>
-            <input className='w-3' type="checkbox" onChange={toggleSubCategory} value={'Topwear'}/>Topwear
-          </p>
-          <p className='flex gap-2'>
-            <input className='w-3' type="checkbox" onChange={toggleSubCategory} value={'Bottomwear'}/>Bottomwear
-          </p>
-          <p className='flex gap-2'>
-            <input className='w-3' type="checkbox" onChange={toggleSubCategory} value={'Winterwear'}/>Winterwear
-          </p>
-        </div>
-      </div>
-      </div>
+
       {/*Right side */}
       <div className='flex-1'>
-        <div className='flex justify-between text-base sm:text-2xl mb-4'>
+        <div className='flex justify-between items-center text-base sm:text-2xl mb-8'>
           <Title text1={'ALL'} text2={'COLLECTIONS'}></Title>
           {/*Product sort */}
-          <select onChange={(e)=>setSortType(e.target.value)} className="border-2 border-gray-300 text-sm px-2" >
+          <select onChange={(e)=>setSortType(e.target.value)} className="border-b border-brand-beige bg-transparent py-2 text-sm text-brand-text outline-none focus:border-brand-accent cursor-pointer" >
             <option value="relevant">Sort by: Relevant</option>
             <option value="low-high">Sort by: Low to High</option>
             <option value="high-low">Sort by: High to Low</option>
           </select>
         </div>
+
         {/*Map Products */}
-        <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 gap-y-6'>
+        <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 gap-y-10'>
           {filterProducts.map((item, index)=>(
-            <ProductItem key={index} name={item.name} id={item._id} price={item.price} image={item.images} />
+            <ProductItem key={index} name={item.name} id={item._id} price={item.price} image={item.image || item.images} />
           ))}
         </div>
       </div>

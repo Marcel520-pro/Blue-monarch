@@ -2,20 +2,21 @@ import { createContext, useEffect, useState } from "react";
 import axios from 'axios';
 import { toast } from "react-toastify";
 import { useNavigate } from 'react-router-dom';
+import { products as mockProducts } from '../assets/assets';
 
 
 
 export const ShopContext = createContext(); 
 
 const ShopContextProvider = (props) => { 
-    const currency = '$'; 
+    const currency = 'CFA '; 
     const delivery_fee = 10; 
     const backendUrl = import.meta.env.VITE_BACKEND_URL
     console.log(backendUrl)
     const [search, setSearch] = useState('');
     const [showSearch, setShowSearch] = useState(false);
-    const [cartItems, setCartItems] = useState([]);
-    const [products, setProducts] = useState([])
+    const [cartItems, setCartItems] = useState({});
+    const [products, setProducts] = useState(mockProducts)
     const [token, setToken] = useState('')
     const navigate = useNavigate();
 
@@ -103,6 +104,7 @@ const ShopContextProvider = (props) => {
 
     const getProductsData = async () => {
         try {
+            if (!backendUrl) return;
             const response = await axios.get(backendUrl + '/api/product/list')
             if(response.data.success){
                 setProducts(response.data.products);

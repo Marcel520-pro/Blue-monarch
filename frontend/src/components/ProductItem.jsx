@@ -9,12 +9,14 @@ const ProductItem = ({ id, image, name, price }) => {
   const productImage = Array.isArray(image) && image.length > 0 ? image[0] : "placeholder.jpg";
 
   return (
-    <Link className='text-gray-700 cursor-pointer' to={id ? `/product/${id}` : '#'}>
-      <div className='overflow-hidden'>
-        <img className='hover:scale-110 transition ease-in-out' src={productImage} alt={name || "Product"} />
+    <Link className='group text-brand-text cursor-pointer block' to={id ? `/product/${id}` : '#'}>
+      <div className='overflow-hidden relative bg-brand-bg rounded-sm'>
+        <img className='w-full h-full object-cover transition-transform duration-700 group-hover:scale-105' src={productImage} alt={name || "Product"} />
       </div>
-      <p className='pt-3 pb-1 text-sm'>{name || "No Name"}</p>
-      <p className='text-sm font-medium'>{currency ? currency + price : "Price Not Available"}</p>
+      <div className='pt-5'>
+        <p className='font-playfair text-lg leading-tight mb-2'>{name || "No Name"}</p>
+        <p className='text-sm font-semibold text-brand-text/80 tracking-wide'>{currency ? currency + price : "Price Not Available"}</p>
+      </div>
     </Link>
   );
 };
